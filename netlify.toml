@@ -1,0 +1,8 @@
+[build]
+  command = "cd orange-diagnostics-app/frontend && npm install && npm run build"
+  publish = "orange-diagnostics-app/frontend/build"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

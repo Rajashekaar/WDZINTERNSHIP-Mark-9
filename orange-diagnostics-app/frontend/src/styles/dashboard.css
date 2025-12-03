@@ -1,0 +1,32 @@
+.dashboard-container {
+  padding: 3rem 2rem;
+  background-color: #f9fafc;
+  min-height: 90vh;
+}
+
+.dashboard-header {
+  text-align: center;
+  color: #ffa41b;
+  margin-bottom: 2rem;
+}
+
+.dashboard-card {
+  border-radius: 10px;
+  background: #fff;
+  padding: 1.5rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-5px);
+}
+
+.dashboard-card h5 {
+  color: #333;
+}
+
+.dashboard-card p {
+  color: #777;
+  font-size: 0.9rem;
+}
