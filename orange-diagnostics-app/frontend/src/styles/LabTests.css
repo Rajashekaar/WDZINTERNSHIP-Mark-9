@@ -1,13 +1,12 @@
 .tests-container {
   position: relative;
-  width: auto;
+  width: 70%;
   height: 400px;
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-top: 40px;
+  margin-top: 100px;
   margin-bottom: 40px;
-  margin-left: 20%;
 }
 
 .carousel-overlay {
@@ -162,8 +161,7 @@
   padding: 25px 15px;
   max-width: 1000px;
   flex-wrap: wrap;
-  margin-top: 5vh;
-  margin-left: 300px;
+ 
   
 }
 
@@ -177,52 +175,87 @@
   transform: translateY(-5px);
 }
 
-.trust-icon {
+.trust-signals {
   display: flex;
-
-  align-items: center;
   justify-content: center;
-  width: 65px;
-  height: 65px;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap; 
+}
+
+.trust-signal {
+  width: 160px;
+  padding: 10px 0;
+  text-align: center;
+}
+
+.trust-icon {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 55px;
+  height: 55px;
   border-radius: 50%;
-  font-size: 28px;
-  margin-bottom: -50px;
-  box-shadow: 0 4px 8px rgba(255, 153, 0, 0.15);
-  color: #ff8800;
+  font-size: 1.5rem;
+  margin-bottom: 8px;
 }
 
-.bg-light-orange {
-  background: rgba(255, 136, 0, 0.1);
-}
-
-.bg-light-green {
-  background: rgba(0, 170, 100, 0.1);
-  color: #00aa64;
-  box-shadow: 0 4px 8px rgba(0, 170, 100, 0.15);
-}
-
-.bg-light-blue {
-  background: rgba(0, 150, 255, 0.1);
-  color: #0096ff;
-  box-shadow: 0 4px 8px rgba(0, 150, 255, 0.15);
-}
+.bg-light-orange { background-color: #ffe4c2; }
+.bg-light-green { background-color: #c8f7d4; }
+.bg-light-blue { background-color: #d3ecff; }
 
 .trust-text {
-  font-size: 15px;
-  color: #444;
   margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
 }
 
 .trust-subtext {
-  font-size: 14px;
-  color: #888;
+  margin: 0;
+  font-size: 0.9rem;
   font-weight: 500;
-  margin-top: 3px;
 }
 
 
-/*  */
+@media (max-width: 768px) {
+  .trust-signal {
+    width: 130px; 
+  }
+  .trust-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 1.2rem;
+  }
+}
 
+@media (max-width: 576px) {
+  .trust-signals {
+    gap: 10px;
+  }
+
+  .trust-signal {
+    width: 120px;   
+  }
+
+  .trust-icon {
+    width: 45px;
+    height: 45px;
+    font-size: 1.1rem;
+  }
+
+  .trust-text {
+    font-size: 0.9rem;
+  }
+
+  .trust-subtext {
+    font-size: 0.8rem;
+  }
+}
+
+
+
+
+/*  */
 
 .container-tests-section {
   margin-left: 10%;
@@ -232,6 +265,7 @@
 
 .tests-slider {
   display: flex;
+  flex-wrap: nowrap; /* default: horizontal scroll */
   gap: 20px;
   overflow-x: auto;
   scroll-behavior: smooth;
@@ -243,19 +277,19 @@
 }
 
 .test-card {
-  min-width: 320px;
+  min-width: 280px;
+  flex: 0 0 auto;
   border: 1px solid #eee;
   background: #fff;
   border-radius: 20px;
 }
 
-
-
-.test-card-header {
+.pill {
   background: linear-gradient(90deg, #254d45, #408779);
   color: #fff;
   border-bottom-left-radius: 20px;
   border-bottom-right-radius: 20px;
+  padding: 10px;
 }
 
 .discount-badge {
@@ -286,22 +320,19 @@
 }
 
 .scroll-btn.left {
-  left: -80px;
+  left: -60px;
 }
 
 .scroll-btn.right {
-  right: -80px;
+  right: -60px;
 }
 
 .view-all-card {
-  min-width: 300px;
+  min-width: 260px;
   border-radius: 20px;
   border: 2px dashed #0a6d4e;
   background: #e8f6f2;
 }
-
-
-
 
 
 /*  */
@@ -440,3 +471,501 @@
   color: #333;
   font-size: 15px;
 }
+
+
+/* ============================================
+   TESTS PAGE - RESPONSIVE MEDIA QUERIES
+   ============================================ */
+
+/* Large Desktop and Tablets (992px to 1199px) */
+@media (max-width: 1199px) {
+  .tests-container {
+    margin-left: 10%;
+    width: 80%;
+  }
+  
+  .carousel-overlay {
+    margin-left: 100px;
+    max-width: 45%;
+  }
+  
+  .carousel-overlay h2 {
+    font-size: 1.6rem;
+  }
+  
+  .search-section-test {
+    margin-left: 0;
+  }
+  
+  .glass-box-test {
+    width: 60%;
+  }
+  
+  .trust-signals {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .container-tests-section {
+    margin-left: 5%;
+    margin-right: 5%;
+  }
+  
+  .scroll-btn.left {
+    left: -60px;
+  }
+  
+  .scroll-btn.right {
+    right: -60px;
+  }
+  
+  .checkups-section {
+    margin-left: 3%;
+    margin-right: 5%;
+    padding: 60px 40px;
+  }
+  
+  .tests-seo-content {
+    margin-left: 5%;
+    padding: 40px 15px;
+  }
+}
+
+/* Tablets (768px to 991px) */
+@media (max-width: 991px) {
+  .tests-container {
+    margin-left: 5%;
+    width: 90%;
+    height: auto;
+    min-height: 350px;
+  }
+  
+  .carousel-overlay {
+    position: relative;
+    left: 0;
+    top: 0;
+    margin-left: 0;
+    margin-top: 0;
+    max-width: 100%;
+    padding: 1.5rem;
+  }
+  
+  .carousel-overlay h2 {
+    width: 100%;
+    font-size: 1.5rem;
+    margin-left: 0;
+  }
+  
+  .carousel-overlay p {
+    padding: 10px 0;
+    margin-left: 0;
+    font-size: 0.95rem;
+  }
+  
+  .search-section-test {
+    margin-top: -60px;
+    margin-left: 0;
+  }
+  
+  .glass-box-test {
+    width: 80%;
+  }
+  
+  .search-container-test {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .search-box-test {
+    width: 100%;
+  }
+  
+  .lab-btn,
+  .checkup-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .trust-signals {
+    margin-left: auto;
+    margin-right: auto;
+    padding: 20px 15px;
+    display: flex;
+    justify-content: center;
+  }
+  
+  .trust-signal {
+    min-width: 150px;
+    max-width: 200px;
+  }
+  
+  .container-tests-section {
+    margin-left: 3%;
+    margin-right: 3%;
+  }
+  
+  .scroll-btn {
+    display: none;
+  }
+  
+  .test-card {
+    min-width: 300px;
+  }
+  
+  .checkups-section {
+    flex-direction: column;
+    padding: 40px 30px;
+    margin-left: 0;
+    margin-right: 0;
+  }
+  
+  .checkups-left {
+    width: 100%;
+    text-align: center;
+  }
+  
+  .checkups-right {
+    width: 100%;
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .card-medium {
+    margin-top: 0;
+  }
+  
+  .title {
+    font-size: 38px;
+  }
+  
+  .tests-seo-content {
+    margin-left: 0;
+    padding: 40px 20px;
+  }
+  
+  .tests-seo-content h3 {
+    font-size: 20px;
+  }
+  
+  .tests-seo-content p {
+    font-size: 14px;
+  }
+}
+
+/* Mobile Landscape (576px to 767px) */
+@media (max-width: 767px) {
+  .tests-container {
+    margin-left: 0;
+    width: 100%;
+    height: auto;
+    min-height: 300px;
+    padding: 0 15px;
+  }
+  
+  .carousel-overlay {
+    padding: 1rem;
+  }
+  
+  .carousel-overlay h2 {
+    font-size: 1.3rem;
+    margin-top: 5px;
+  }
+  
+  .carousel-overlay p {
+    font-size: 0.85rem;
+    padding: 5px 0;
+  }
+  
+  .search-section-test {
+    margin-top: -40px;
+    padding: 0 10px;
+  }
+  
+  .glass-box-test {
+    width: 90%;
+    padding: 15px 20px;
+  }
+  
+  .trust-signals {
+    flex-direction: column;
+    margin-left: auto;
+    margin-right: auto;
+    gap: 15px;
+    padding: 20px 10px;
+    margin-top: 30px;
+  }
+  
+  .trust-signal {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+  
+  .trust-icon {
+    margin-bottom: 10px;
+  }
+  
+  .container-tests-section {
+    margin-left: 2%;
+    margin-right: 2%;
+  }
+  
+  .container-tests-section h2 {
+    font-size: 1.5rem;
+    text-align: center;
+  }
+  
+  .test-card {
+    min-width: 280px;
+  }
+  
+  .test-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .checkups-section {
+    padding: 30px 20px;
+  }
+  
+  .checkups-right {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .title {
+    font-size: 32px;
+  }
+  
+  .subtitle {
+    font-size: 16px;
+  }
+  
+  .check-card h3 {
+    font-size: 20px;
+  }
+  
+  .card-large,
+  .card-medium {
+    height: 200px;
+  }
+  
+  .card-small {
+    height: 150px;
+  }
+  
+  .tests-seo-content {
+    margin-left: 0;
+    padding: 30px 15px;
+  }
+  
+  .tests-seo-content h3 {
+    font-size: 18px;
+  }
+  
+  .tests-seo-content p {
+    font-size: 13px;
+  }
+}
+
+/* Mobile Portrait (up to 575px) */
+@media (max-width: 575px) {
+  .tests-container {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    padding: 0 10px;
+  }
+  
+  .carousel-overlay {
+    padding: 0.8rem;
+  }
+  
+  .carousel-overlay h2 {
+    font-size: 1.1rem;
+    line-height: 1.4;
+  }
+  
+  .carousel-overlay p {
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+  
+  .search-section-test {
+    margin-top: -30px;
+  }
+  
+  .glass-box-test {
+    width: 95%;
+    padding: 12px 15px;
+  }
+  
+  .search-box-test {
+    padding: 8px 12px;
+  }
+  
+  .search-input {
+    font-size: 0.9rem;
+  }
+  
+  .lab-btn,
+  .checkup-btn {
+    padding: 10px 20px;
+    font-size: 0.95rem;
+  }
+  
+  .trust-signals {
+    margin-top: 25px;
+    padding: 15px 10px;
+  }
+  
+  .trust-icon {
+    width: 55px;
+    height: 55px;
+    font-size: 24px;
+  }
+  
+  .trust-text {
+    font-size: 14px;
+  }
+  
+  .trust-subtext {
+    font-size: 13px;
+  }
+  
+  .container-tests-section {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  
+  .container-tests-section h2 {
+    font-size: 1.3rem;
+    padding: 0 15px;
+  }
+  
+  .tests-slider {
+    padding-left: 10px;
+    padding-right: 10px;
+    gap: 15px;
+  }
+  
+  .test-card {
+    min-width: 260px;
+  }
+  
+  .test-card-header h5 {
+    font-size: 1rem;
+  }
+  
+  .checkups-section {
+    padding: 25px 15px;
+  }
+  
+  .title {
+    font-size: 26px;
+    line-height: 1.4;
+  }
+  
+  .subtitle {
+    font-size: 14px;
+    margin-top: 15px;
+    line-height: 1.7;
+  }
+  
+  .view-btn {
+    padding: 12px 24px;
+    font-size: 15px;
+  }
+  
+  .checkups-right {
+    gap: 15px;
+  }
+  
+  .check-card h3 {
+    font-size: 18px;
+  }
+  
+  .card-large,
+  .card-medium {
+    height: 180px;
+    padding: 20px;
+  }
+  
+  .card-small {
+    height: 140px;
+    padding: 18px;
+  }
+  
+  .arrow-btn {
+    width: 35px;
+    height: 35px;
+    font-size: 20px;
+  }
+  
+  .tests-seo-content {
+    margin-left: 0;
+    padding: 25px 15px;
+  }
+  
+  .tests-seo-content h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+  }
+  
+  .tests-seo-content p {
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 10px;
+  }
+}
+
+/* Extra Small Devices (up to 400px) */
+@media (max-width: 400px) {
+  .carousel-overlay h2 {
+    font-size: 1rem;
+  }
+  
+  .carousel-overlay p {
+    font-size: 0.75rem;
+  }
+  
+  .test-card {
+    min-width: 240px;
+  }
+  
+  .title {
+    font-size: 24px;
+  }
+  
+  .subtitle {
+    font-size: 13px;
+  }
+  
+  .check-card h3 {
+    font-size: 16px;
+  }
+  
+  .tests-seo-content h3 {
+    font-size: 16px;
+  }
+  
+  .tests-seo-content p {
+    font-size: 12px;
+  }
+}
+
+/* Landscape Orientation Fix */
+@media (max-height: 500px) and (orientation: landscape) {
+  .tests-container {
+    height: auto;
+    min-height: 200px;
+  }
+  
+  .carousel-overlay {
+    padding: 0.5rem;
+  }
+  
+  .checkups-section {
+    padding: 20px 15px;
+  }
+}
+

@@ -11,6 +11,52 @@
   border-radius: 30px !important;
 }
 
+
+
+/* Tablet View */
+@media (max-width: 992px) {
+  .poster-carousel {
+    width: 80%;
+  }
+
+  .poster-carousel img {
+    height: 300px;
+  }
+}
+
+/* Mobile View */
+@media (max-width: 768px) {
+  .poster-carousel {
+    width: 100%;
+    margin-top: 10px;
+    padding: 0 10px;
+  }
+
+  .poster-carousel img {
+    height: 220px;
+    border-radius: 15px;
+  }
+
+  .carousel-control-prev-icon,
+  .carousel-control-next-icon {
+    width: 25px;
+    height: 25px;
+  }
+}
+
+/* Extra Small Devices */
+@media (max-width: 480px) {
+  .poster-carousel img {
+    height: 180px;
+  }
+
+  .carousel-indicators button {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+
 /* raj2 */
 
 .search-section {
@@ -710,7 +756,7 @@
 .hero-buttons {
   display: flex;
   justify-content: space-between;
-  margin-top: 12px;
+  
 }
 
 .hero-buttons .btn-outline,
@@ -1027,3 +1073,1010 @@
   font-family: "Poppins", sans-serif;
 }
 
+
+/* ============================================
+   RESPONSIVE MEDIA QUERIES - ADD AT THE END
+   ============================================ */
+
+/* Large Tablets and Small Desktops (992px to 1199px) */
+@media (max-width: 1199px) {
+  .poster-carousel {
+    width: 70%;
+    margin-left: 15%;
+  }
+  
+  .glass-box {
+    width: 60%;
+  }
+  
+  .check-signals {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .container-tests-section {
+    margin-left: 5%;
+    margin-right: 5%;
+  }
+  
+  .scroll-btn.left {
+    left: -60px;
+  }
+  
+  .scroll-btn.right {
+    right: -60px;
+  }
+  
+  .checkups-section {
+    padding: 60px 40px;
+  }
+  
+  .vital-organs-section {
+    margin-left: 0;
+  }
+  
+  .vo-container {
+    width: 90%;
+  }
+  
+  .section-title {
+    margin-left: 0;
+    text-align: center;
+  }
+}
+
+/* Tablets (768px to 991px) */
+@media (max-width: 991px) {
+  .poster-carousel {
+    width: 85%;
+    margin-left: 7.5%;
+    margin-top: 30px;
+  }
+  
+  .poster-carousel img {
+    height: 280px !important;
+  }
+  
+  .glass-box {
+    width: 80%;
+  }
+  
+  .search-container {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .search-box {
+    width: 100%;
+    margin-left: 0 !important;
+  }
+  
+  .lab-btn,
+  .checkup-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .check-signals {
+    margin-left: auto;
+    margin-right: auto;
+    padding: 20px 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .check-signal,
+  .trust-signal {
+    min-width: 150px;
+    max-width: 200px;
+  }
+  
+  .container-tests-section {
+    margin-left: 3%;
+    margin-right: 3%;
+  }
+  
+  .scroll-btn {
+    display: none;
+  }
+  
+  .test-card {
+    min-width: 300px;
+  }
+  
+  .checkups-section {
+    flex-direction: column;
+    padding: 40px 30px;
+  }
+  
+  .checkups-left {
+    width: 100%;
+    text-align: center;
+  }
+  
+  .checkups-right {
+    width: 100%;
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .card-medium {
+    margin-top: 0;
+  }
+  
+  .title {
+    font-size: 38px;
+  }
+  
+  .vo-container {
+    flex-direction: column;
+    gap: 40px;
+    width: 90%;
+  }
+  
+  .vo-left,
+  .vo-right {
+    width: 100%;
+  }
+  
+  .vo-left {
+    text-align: center;
+  }
+  
+  .vo-right {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+  
+  .vo-title {
+    font-size: 38px;
+  }
+  
+  .steps-wrapper {
+    gap: 20px;
+  }
+  
+  .step-card {
+    width: 240px;
+  }
+}
+
+/* Mobile Landscape and Small Tablets (576px to 767px) */
+@media (max-width: 767px) {
+  .poster-carousel {
+    width: 90%;
+    margin-left: 5%;
+    margin-top: 20px;
+  }
+  
+  .poster-carousel img {
+    height: 240px !important;
+  }
+  
+  .glass-box {
+    width: 90%;
+    padding: 15px 20px;
+  }
+  
+  .search-section {
+    margin-top: -30px;
+  }
+  
+  .check-signals {
+    flex-direction: column;
+    margin-left: auto;
+    margin-right: auto;
+    gap: 15px;
+    padding: 20px 10px;
+    margin-top: 30px;
+  }
+  
+  .check-signal,
+  .trust-signal {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+  
+  .trust-icon {
+    margin-bottom: 10px;
+  }
+  
+  .container-tests-section {
+    margin-left: 2%;
+    margin-right: 2%;
+  }
+  
+  .container-tests-section h2 {
+    font-size: 1.5rem;
+    text-align: center;
+  }
+  
+  .test-card {
+    min-width: 280px;
+  }
+  
+  .test-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .checkups-section {
+    padding: 30px 20px;
+  }
+  
+  .checkups-right {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .title {
+    font-size: 32px;
+  }
+  
+  .subtitle {
+    font-size: 16px;
+  }
+  
+  .check-card h3 {
+    font-size: 20px;
+  }
+  
+  .card-large,
+  .card-medium {
+    height: 200px;
+  }
+  
+  .card-small {
+    height: 150px;
+  }
+  
+  .hero-checkup-section {
+    padding: 40px 0;
+  }
+  
+  .hero-slide {
+    flex-direction: column;
+    padding: 30px 20px;
+  }
+  
+  .hero-card {
+    width: 100%;
+    max-width: 400px;
+  }
+  
+  .hero-content {
+    width: 100%;
+    text-align: center;
+  }
+  
+  .hero-content h2 {
+    font-size: 1.8rem;
+  }
+  
+  .hero-content p {
+    font-size: 0.95rem;
+  }
+  
+  .hero-image img {
+    width: 200px;
+  }
+  
+  .hero-arrow.left,
+  .hero-arrow.right {
+    display: none;
+  }
+  
+  .vital-organs-section {
+    padding: 40px 0;
+    margin-left: 0;
+  }
+  
+  .vo-container {
+    width: 90%;
+  }
+  
+  .vo-right {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  
+  .vo-title {
+    font-size: 32px;
+  }
+  
+  .vo-desc {
+    font-size: 16px;
+  }
+  
+  .section-title {
+    font-size: 1.8rem;
+    margin-left: 0;
+    text-align: center;
+    padding: 0 20px;
+  }
+  
+  .step-card {
+    width: 100%;
+    max-width: 300px;
+  }
+  
+  .testimonial-card {
+    width: 90% !important;
+  }
+}
+
+/* Mobile Portrait (up to 575px) */
+@media (max-width: 575px) {
+  .poster-carousel {
+    width: 95%;
+    margin-left: 2.5%;
+    margin-top: 15px;
+  }
+  
+  .poster-carousel img {
+    height: 200px !important;
+    border-radius: 20px !important;
+  }
+  
+  .glass-box {
+    width: 95%;
+    padding: 12px 15px;
+  }
+  
+  .search-section {
+    margin-top: -25px;
+  }
+  
+  .search-box {
+    padding: 8px 12px;
+  }
+  
+  .search-input {
+    font-size: 0.9rem;
+  }
+  
+  .lab-btn,
+  .checkup-btn {
+    padding: 10px 20px;
+    font-size: 0.95rem;
+  }
+  
+  .check-signals {
+    margin-top: 25px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 15px 10px;
+  }
+  
+  .trust-icon {
+    width: 55px;
+    height: 55px;
+    font-size: 24px;
+  }
+  
+  .trust-text {
+    font-size: 14px;
+  }
+  
+  .trust-subtext {
+    font-size: 13px;
+  }
+  
+  .container-tests-section {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  
+  .container-tests-section h2 {
+    font-size: 1.3rem;
+    padding: 0 15px;
+  }
+  
+  .tests-slider {
+    padding-left: 10px;
+    padding-right: 10px;
+    gap: 15px;
+  }
+  
+  .test-card {
+    min-width: 260px;
+  }
+  
+  .test-card-header h5 {
+    font-size: 1rem;
+  }
+  
+  .checkups-section {
+    padding: 25px 15px;
+  }
+  
+  .title {
+    font-size: 28px;
+  }
+  
+  .subtitle {
+    font-size: 15px;
+    margin-top: 15px;
+  }
+  
+  .view-btn {
+    padding: 12px 24px;
+    font-size: 15px;
+  }
+  
+  .checkups-right {
+    gap: 15px;
+  }
+  
+  .check-card h3 {
+    font-size: 18px;
+  }
+  
+  .card-large,
+  .card-medium {
+    height: 180px;
+    padding: 20px;
+  }
+  
+  .card-small {
+    height: 140px;
+    padding: 18px;
+  }
+  
+  .arrow-btn {
+    width: 35px;
+    height: 35px;
+    font-size: 20px;
+  }
+  
+  .hero-checkup-section {
+    padding: 30px 0;
+  }
+  
+  .hero-container {
+    width: 95%;
+  }
+  
+  .hero-slide {
+    padding: 20px 15px;
+    border-radius: 20px;
+  }
+  
+  .hero-card {
+    max-width: 100%;
+    padding: 15px;
+  }
+  
+  .hero-card h5 {
+    font-size: 0.95rem;
+  }
+  
+  .hero-card p {
+    font-size: 0.8rem;
+  }
+  
+  .hero-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .hero-buttons .btn-outline,
+  .hero-buttons .btn-add {
+    width: 100%;
+  }
+  
+  .hero-content h2 {
+    font-size: 1.5rem;
+  }
+  
+  .hero-content p {
+    font-size: 0.9rem;
+  }
+  
+  .trust-info {
+    font-size: 0.85rem;
+    justify-content: center;
+  }
+  
+  .hero-image img {
+    width: 180px;
+  }
+  
+  .hero-dots .dot {
+    width: 8px;
+    height: 8px;
+    margin: 0 4px;
+  }
+  
+  .hero-dots .dot.active {
+    width: 18px;
+  }
+  
+  .vital-organs-section {
+    padding: 30px 0;
+    margin-left: 0;
+  }
+  
+  .vo-container {
+    width: 95%;
+    padding: 0 10px;
+  }
+  
+  .vo-title {
+    font-size: 26px;
+  }
+  
+  .vo-desc {
+    font-size: 15px;
+    margin-top: 15px;
+  }
+  
+  .vo-right {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+  }
+  
+  .vo-item img {
+    width: 70px;
+    height: 70px;
+    padding: 12px;
+  }
+  
+  .how-it-works {
+    padding: 40px 0;
+  }
+  
+  .section-title {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+  }
+  
+  .steps-wrapper {
+    padding: 0 15px;
+  }
+  
+  .step-card {
+    padding: 25px;
+  }
+  
+  .step-number {
+    width: 50px;
+    height: 50px;
+    font-size: 1.3rem;
+  }
+  
+  .step-card h6 {
+    font-size: 0.95rem;
+  }
+  
+  .testimonials {
+    padding: 40px 0 !important;
+  }
+  
+  .testimonial-card {
+    width: 95% !important;
+    padding: 20px !important;
+  }
+  
+  .testimonial-card p {
+    font-size: 0.9rem;
+  }
+}
+
+/* Extra Small Devices (up to 400px) */
+@media (max-width: 400px) {
+  .poster-carousel img {
+    height: 180px !important;
+  }
+  
+  .test-card {
+    min-width: 240px;
+  }
+  
+  .title {
+    font-size: 24px;
+  }
+  
+  .vo-title {
+    font-size: 24px;
+  }
+  
+  .section-title {
+    font-size: 1.3rem;
+  }
+  
+  .hero-content h2 {
+    font-size: 1.3rem;
+  }
+  
+  .vo-item img {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+/* Landscape Mode Fix for Phones */
+@media (max-height: 500px) and (orientation: landscape) {
+  .poster-carousel {
+    margin-top: 10px;
+  }
+  
+  .poster-carousel img {
+    height: 160px !important;
+  }
+  
+  .hero-image {
+    display: none;
+  }
+  
+  .checkups-section {
+    padding: 30px 20px;
+  }
+}
+
+/* ============================================
+   TEXT & TYPOGRAPHY RESPONSIVE FIXES
+   ============================================ */
+
+/* Base text improvements for all screens */
+* {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.checkups-left .subtitle,
+.vo-desc,
+.hero-content p,
+.testimonial-card p,
+.step-card h6 {
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+/* Tablet - Text Adjustments (768px to 991px) */
+@media (max-width: 991px) {
+  /* Checkups Section Text */
+  .checkups-left .title {
+    font-size: 36px !important;
+    line-height: 1.3;
+  }
+  
+  .checkups-left .subtitle {
+    font-size: 16px !important;
+    line-height: 1.6;
+    margin-top: 15px !important;
+  }
+  
+  /* Card Text */
+  .check-card h3 {
+    font-size: 20px !important;
+    line-height: 1.3;
+  }
+  
+  /* Hero Section Text */
+  .hero-content h2 {
+    font-size: 1.9rem !important;
+    line-height: 1.3;
+  }
+  
+  .hero-content p {
+    font-size: 1rem !important;
+    line-height: 1.6;
+  }
+  
+  /* Vital Organs Text */
+  .vo-title {
+    font-size: 36px !important;
+    line-height: 1.2;
+  }
+  
+  .vo-desc {
+    font-size: 16px !important;
+    line-height: 1.6;
+  }
+  
+  /* Section Titles */
+  .section-title {
+    font-size: 2rem !important;
+  }
+}
+
+/* Mobile Landscape (576px to 767px) */
+@media (max-width: 767px) {
+  /* All Headings */
+  h1, .title {
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+  }
+  
+  h2, .section-title {
+    font-size: 1.6rem !important;
+    line-height: 1.3 !important;
+  }
+  
+  h3 {
+    font-size: 18px !important;
+    line-height: 1.3 !important;
+  }
+  
+  h4, h5, h6 {
+    font-size: 1rem !important;
+    line-height: 1.4 !important;
+  }
+  
+  /* All Paragraphs */
+  p, .subtitle, .vo-desc {
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    margin-top: 12px !important;
+  }
+  
+  /* Checkups Section */
+  .checkups-left .title {
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+    word-break: break-word;
+  }
+  
+  .checkups-left .subtitle {
+    font-size: 14px !important;
+    line-height: 1.7 !important;
+    padding: 0 10px;
+  }
+  
+  /* Cards */
+  .check-card h3 {
+    font-size: 18px !important;
+    line-height: 1.3 !important;
+  }
+  
+  .test-card-header h5 {
+    font-size: 0.95rem !important;
+  }
+  
+  .test-card .p-3 h5 {
+    font-size: 0.9rem !important;
+  }
+  
+  .test-card .p-3 p,
+  .card-body p {
+    font-size: 0.8rem !important;
+  }
+  
+  /* Hero Content */
+  .hero-content h2 {
+    font-size: 1.6rem !important;
+    line-height: 1.3 !important;
+  }
+  
+  .hero-content p {
+    font-size: 0.9rem !important;
+    line-height: 1.6 !important;
+  }
+  
+  .hero-card h5 {
+    font-size: 0.9rem !important;
+  }
+  
+  .hero-card p {
+    font-size: 0.8rem !important;
+  }
+  
+  /* Vital Organs */
+  .vo-title {
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+  }
+  
+  .vo-desc {
+    font-size: 14px !important;
+    line-height: 1.7 !important;
+    padding: 0 10px;
+  }
+  
+  /* Testimonials */
+  .testimonial-card p {
+    font-size: 0.85rem !important;
+    line-height: 1.6 !important;
+  }
+  
+  .testimonial-card h6 {
+    font-size: 0.9rem !important;
+  }
+  
+  /* Trust Signals */
+  .trust-text {
+    font-size: 14px !important;
+  }
+  
+  .trust-subtext {
+    font-size: 13px !important;
+  }
+}
+
+/* Mobile Portrait (up to 575px) */
+@media (max-width: 575px) {
+  /* All Headings - More Aggressive */
+  h1 {
+    font-size: 24px !important;
+  }
+  
+  h2 {
+    font-size: 22px !important;
+  }
+  
+  h3 {
+    font-size: 18px !important;
+  }
+  
+  h4, h5 {
+    font-size: 16px !important;
+  }
+  
+  h6 {
+    font-size: 14px !important;
+  }
+  
+  /* All Paragraphs */
+  p {
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+  }
+  
+  /* Checkups Section Text */
+  .checkups-left .title {
+    font-size: 24px !important;
+    line-height: 1.4 !important;
+    padding: 0 10px;
+  }
+  
+  .checkups-left .subtitle {
+    font-size: 13px !important;
+    line-height: 1.7 !important;
+    margin-top: 12px !important;
+    padding: 0 15px;
+  }
+  
+  .check-card h3 {
+    font-size: 16px !important;
+    line-height: 1.3 !important;
+  }
+  
+  /* Hero Section */
+  .hero-content h2 {
+    font-size: 1.4rem !important;
+    line-height: 1.4 !important;
+    padding: 0 10px;
+  }
+  
+  .hero-content p {
+    font-size: 0.85rem !important;
+    line-height: 1.7 !important;
+    padding: 0 10px;
+  }
+  
+  .hero-card h5 {
+    font-size: 0.85rem !important;
+    line-height: 1.3 !important;
+  }
+  
+  .hero-card p {
+    font-size: 0.75rem !important;
+  }
+  
+  /* Vital Organs */
+  .vo-title {
+    font-size: 24px !important;
+    line-height: 1.4 !important;
+    padding: 0 10px;
+  }
+  
+  .vo-desc {
+    font-size: 13px !important;
+    line-height: 1.7 !important;
+    margin-top: 12px !important;
+    padding: 0 15px;
+  }
+  
+  /* Section Titles */
+  .section-title {
+    font-size: 1.4rem !important;
+    line-height: 1.3 !important;
+    padding: 0 15px;
+  }
+  
+  /* Test Cards */
+  .container-tests-section h2 {
+    font-size: 1.3rem !important;
+    padding: 0 10px;
+  }
+  
+  .test-card-header h5 {
+    font-size: 0.9rem !important;
+  }
+  
+  .test-card .p-3 h5 {
+    font-size: 0.85rem !important;
+  }
+  
+  .test-card .p-3 p {
+    font-size: 0.75rem !important;
+  }
+  
+  /* Buttons */
+  .btn-outline,
+  .btn-add,
+  .lab-btn,
+  .checkup-btn,
+  .view-btn {
+    font-size: 0.85rem !important;
+  }
+  
+  /* Trust Signals */
+  .trust-text {
+    font-size: 13px !important;
+  }
+  
+  .trust-subtext {
+    font-size: 12px !important;
+  }
+  
+  /* How It Works */
+  .step-card h6 {
+    font-size: 0.9rem !important;
+    line-height: 1.5 !important;
+  }
+  
+  /* Testimonials */
+  .testimonial-card p {
+    font-size: 0.8rem !important;
+    line-height: 1.7 !important;
+  }
+  
+  .testimonial-card h6 {
+    font-size: 0.85rem !important;
+  }
+  
+  /* Trust Info */
+  .trust-info {
+    font-size: 0.8rem !important;
+  }
+}
+
+/* Extra Small (up to 400px) */
+@media (max-width: 400px) {
+  .title,
+  .checkups-left .title {
+    font-size: 22px !important;
+    line-height: 1.4 !important;
+  }
+  
+  .subtitle,
+  .checkups-left .subtitle,
+  .vo-desc {
+    font-size: 12px !important;
+    line-height: 1.7 !important;
+  }
+  
+  .section-title {
+    font-size: 1.3rem !important;
+  }
+  
+  .hero-content h2 {
+    font-size: 1.3rem !important;
+  }
+  
+  .hero-content p {
+    font-size: 0.8rem !important;
+  }
+  
+  .vo-title {
+    font-size: 22px !important;
+  }
+  
+  .check-card h3 {
+    font-size: 15px !important;
+  }
+}

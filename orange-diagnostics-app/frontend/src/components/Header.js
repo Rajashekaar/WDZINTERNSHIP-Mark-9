@@ -5,16 +5,23 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import { FaSignInAlt, FaHome, FaFlask } from "react-icons/fa";
 import { AuthContext } from "../context/AuthContext";
+import { CartContext } from "../context/CartContext";
+import SearchModal from "./SearchModal";
+import { useNavigate } from "react-router-dom";
 
 const Header = () => {
+  const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
   const [isLocationModalOpen, setIsLocationModalOpen] = useState(false);
   const [selectedCity, setSelectedCity] = useState("Select City");
-
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
 
   const { user, logout } = useContext(AuthContext);
+  const { cart, removeFromCart } = useContext(CartContext);
+
+  const closeMenu = () => setIsMenuOpen(false);
+  const navigate = useNavigate();
 
   const handleCityClick = (city) => {
     setSelectedCity(city);
@@ -24,6 +31,21 @@ const Header = () => {
   const handleLogout = () => {
     logout();
     window.location.reload();
+  };
+
+  const closeNavbarCollapse = () => {
+    const navbarCollapse = document.getElementById("mainNavbar");
+    if (navbarCollapse.classList.contains("show")) {
+      new window.bootstrap.Collapse(navbarCollapse).toggle();
+    }
+  };
+
+  const handleCheckout = () => {
+    if (!user) {
+      navigate("/login");
+    } else {
+      navigate("/Checkout");
+    }
   };
 
   return (
@@ -61,15 +83,29 @@ const Header = () => {
               className="collapse navbar-collapse justify-content-end"
               id="mainNavbar"
             >
+              {/* ✅ Added Close Button For Mobile */}
+              <button
+                className="btn-close d-lg-none ms-auto me-3 mt-3"
+                onClick={closeNavbarCollapse}
+              ></button>
+
               <ul className="navbar-nav align-items-lg-center gap-lg-3 mt-3 mt-lg-0">
                 <li className="nav-item">
-                  <NavLink to="/" className="nav-link nav-item-custom">
+                  <NavLink
+                    to="/"
+                    className="nav-link nav-item-custom"
+                    onClick={closeNavbarCollapse}
+                  >
                     <FaHome className="mb-1 me-1" /> Home
                   </NavLink>
                 </li>
 
                 <li className="nav-item">
-                  <NavLink to="/labtests" className="nav-link nav-item-custom">
+                  <NavLink
+                    to="/labtests"
+                    className="nav-link nav-item-custom"
+                    onClick={closeNavbarCollapse}
+                  >
                     <FaFlask className="mb-1 me-1" /> Tests
                   </NavLink>
                 </li>
@@ -94,7 +130,7 @@ const Header = () => {
                   className="cart-btn ms-0"
                   onClick={() => setIsCartOpen(true)}
                 >
-                  <i className="bi bi-cart3"></i> Cart
+                  <i className="bi bi-cart3"></i> Cart ({cart.length})
                 </button>
 
                 {!user && (
@@ -110,6 +146,7 @@ const Header = () => {
         </nav>
       </header>
 
+      {/* LOCATION MODAL */}
       {isLocationModalOpen && (
         <div
           className="location-modal-overlay"
@@ -121,7 +158,7 @@ const Header = () => {
           >
             <div className="location-modal-header">
               <h4>Select your city</h4>
-              
+
               <button
                 className="close-btn"
                 onClick={() => setIsLocationModalOpen(false)}
@@ -154,7 +191,8 @@ const Header = () => {
         </div>
       )}
 
-       {isCartOpen && (
+      {/* CART SIDEBAR */}
+      {isCartOpen && (
         <div className="cart-overlay" onClick={() => setIsCartOpen(false)}>
           <div className="cart-sidebar" onClick={(e) => e.stopPropagation()}>
             <div className="cart-header">
@@ -165,21 +203,75 @@ const Header = () => {
               <span>Back to home</span>
             </div>
 
-            <div className="empty-cart-box">
-              <img
-                src="https://cdn-icons-png.flaticon.com/512/4076/4076549.png"
-                alt="empty"
-                className="empty-img"
-              />
-              <h4>Your cart is empty.</h4>
-              <p>Looks like you haven’t added any test / checkup</p>
+            {cart.length === 0 ? (
+              <div className="empty-cart-box">
+                <img
+                  src="https://cdn-icons-png.flaticon.com/512/4076/4076549.png"
+                  alt="empty"
+                  className="empty-img"
+                />
+                <h4>Your cart is empty.</h4>
+                <p>Looks like you haven't added any test / checkup</p>
 
-              <button className="add-test-btn">Add test/checkup</button>
-            </div>
+                <button className="add-test-btn">Add test/checkup</button>
+              </div>
+            ) : (
+              <div className="cart-items">
+                {cart.map((item) => (
+                  <div
+                    key={item.id}
+                    className="cart-item"
+                    style={{
+                      borderBottom: "1px solid #ddd",
+                      padding: "15px",
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                    }}
+                  >
+                    <div>
+                      <h6 style={{ marginBottom: "5px" }}>
+                        {item.title || item.name}
+                      </h6>
+                      <p
+                        style={{
+                          fontSize: "14px",
+                          color: "#666",
+                          marginBottom: "5px",
+                        }}
+                      >
+                        {item.newPrice || item.price}
+                      </p>
+                      {item.reports && (
+                        <small style={{ color: "#999" }}>
+                          📋 {item.reports}
+                        </small>
+                      )}
+                    </div>
+                    <button
+                      className="btn btn-sm btn-danger"
+                      onClick={() => removeFromCart(item.id)}
+                    >
+                      Remove
+                    </button>
+                  </div>
+                ))}
+                <div style={{ padding: "15px", textAlign: "center" }}>
+                  <button
+                    className="btn btn-success btn-sm"
+                    style={{ width: "100%" }}
+                    onClick={handleCheckout}
+                  >
+                    Proceed to Checkout
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       )}
 
+      {/* MENU SIDEBAR */}
       {isMenuOpen && (
         <div className="cart-overlay" onClick={() => setIsMenuOpen(false)}>
           <div className="cart-sidebar" onClick={(e) => e.stopPropagation()}>
@@ -239,26 +331,43 @@ const Header = () => {
 
               <ul className="menu-list">
                 <li>
-                  <NavLink className="nav-link nav-item-custom">
+                  <Link
+                    to="/Bookings"
+                    className="nav-link nav-item-custom"
+                    onClick={closeMenu}
+                  >
                     <i className="bi bi-calendar-event"></i> Bookings
-                  </NavLink>
+                  </Link>
                 </li>
                 <li>
-                  <NavLink className="nav-link nav-item-custom">
+                  <Link
+                    className="nav-link nav-item-custom"
+                    onClick={() => {
+                      closeMenu();
+                      setIsSearchModalOpen(true);
+                    }}
+                  >
                     <i className="bi bi-search"></i> Search Any Tests
-                  </NavLink>
+                  </Link>
                 </li>
-                
+
                 <li>
-                  <NavLink className="nav-link nav-item-custom">
-                    <i className="bi bi-file-earmark-arrow-down"></i> Download
-                    Reports
-                  </NavLink>
+                  <Link
+                    to="/Reports"
+                    className="nav-link nav-item-custom"
+                    onClick={closeMenu}
+                  >
+                    <i className="bi bi-file-earmark-arrow-down"></i> Download Reports
+                  </Link>
                 </li>
                 <li>
-                  <NavLink className="nav-link nav-item-custom">
+                  <Link
+                    to="/About"
+                    className="nav-link nav-item-custom"
+                    onClick={closeMenu}
+                  >
                     <i className="bi bi-info-circle"></i> About DiagnoCare
-                  </NavLink>
+                  </Link>
                 </li>
               </ul>
 
@@ -270,11 +379,13 @@ const Header = () => {
                 <i className="bi bi-whatsapp"></i>
               </div>
 
-              <p className="menu-footer">
-                © 2025 DiagnoCare. All rights reserved.
-              </p>
+              <p className="menu-footer">© 2025 DiagnoCare. All rights reserved.</p>
             </div>
           </div>
+
+          {isSearchModalOpen && (
+            <SearchModal onClose={() => setIsSearchModalOpen(false)} />
+          )}
         </div>
       )}
     </>

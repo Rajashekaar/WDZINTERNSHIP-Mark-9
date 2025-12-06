@@ -1,0 +1,118 @@
+:root {
+  --primary-orange: #f58220;
+  --orange-dark: #f58220;
+  --orange-light: #fff4e6;
+  --text-dark: #333;
+  --text-light: #666;
+}
+
+/* Container */
+.reports-container {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* Title */
+.reports-title {
+  text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: var(--primary-orange);
+}
+
+/* Search Bar */
+.report-search {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.report-search input {
+  width: 80%;
+  max-width: 500px;
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 1px solid #ffb380;
+  background: var(--orange-light);
+  font-size: 16px;
+}
+
+.report-search input:focus {
+  border-color: var(--primary-orange);
+  outline: none;
+}
+
+/* Report list */
+.reports-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Report Card */
+.report-card {
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 10px;
+  border-left: 5px solid var(--primary-orange);
+  box-shadow: 0px 4px 12px rgba(255, 102, 0, 0.15);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.3s;
+}
+
+.report-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0px 6px 16px rgba(255, 102, 0, 0.25);
+}
+
+.report-card h3 {
+  margin: 0;
+  font-size: 20px;
+  color: var(--text-dark);
+}
+
+.report-card p {
+  margin-top: 5px;
+  color: var(--text-light);
+}
+
+/* Download Button */
+.download-btn {
+  background: var(--primary-orange);
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.download-btn:hover {
+  background: var(--orange-dark);
+}
+
+/* No report text */
+.no-report {
+  text-align: center;
+  color: #999;
+  font-size: 18px;
+  margin-top: 25px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .report-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .download-btn {
+    width: 100%;
+    text-align: center;
+  }
+}

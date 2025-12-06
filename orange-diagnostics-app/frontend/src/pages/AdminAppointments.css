@@ -1,0 +1,115 @@
+.admin-dashboard {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f9fafb;
+}
+
+.sidebar {
+  background-color: #007b8f;
+  /* background-color: #244c44; */
+  color: white;
+  width: 220px;
+  padding: 20px;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+.logo {
+  margin-left: -5px;
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 30px;
+}
+
+.sidebar li {
+  
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 17px;
+  margin: 18px 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.sidebar li:hover {
+  background-color: #005662;
+  transform: translateX(4px);
+}
+
+
+
+.logout {
+  margin-top: 35vh;
+  position: fixed;
+}
+
+.admin-appointments {
+  margin-left: 20%;
+  padding: 40px;
+  width: 80%;
+}
+
+.page-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #072047;
+  margin-bottom: 20px;
+}
+
+.summary-card {
+  background-color: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.summary-card:hover {
+  transform: translateY(-5px);
+}
+
+.summary-card h5 {
+  color: #006d77;
+  margin-bottom: 10px;
+}
+
+.summary-card p {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #0b0b2d;
+}
+
+.appointments-table {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.appointments-table h4 {
+  color: #072047;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    position: relative;
+  }
+  .admin-appointments {
+    margin-left: 0;
+    width: 100%;
+  }
+}

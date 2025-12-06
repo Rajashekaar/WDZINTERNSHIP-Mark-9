@@ -1,16 +1,16 @@
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, useContext } from "react";
 import "../styles/LabTests.css";
-import Test1Image from "../assets/Test1.webp";
+import Test1Image from "../assets/Test1.png";
 import { FaFlask, FaClock, FaFileMedical } from "react-icons/fa";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import { Link } from "react-router-dom";
 import SearchModal from "./SearchModal";
-
-
+import { CartContext } from "../context/CartContext";
 
 function LabTests() {
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
+  const { addToCart } = useContext(CartContext);
 
   const scrollLeft = () => {
     document.getElementById("testsSlider").scrollLeft -= 350;
@@ -35,35 +35,38 @@ function LabTests() {
 
   return (
     <div className="labtests-page">
-      <div className="tests-container">
-        <div
-          id="carouselExampleAutoplaying"
-          className="carousel slide"
-          data-bs-ride="carousel"
-        >
-          <div className="carousel-inner">
-            <div className="carousel-item active position-relative">
-              <img src={Test1Image} className="d-block w-75" alt="" />
+      <div className="tests-container container py-4">
 
-              <div className="carousel-overlay ">
-                <h2>Blood Test at Home </h2>
-                <p>
-                  With Orange Health Labs, book a blood or urine lab test at
-                  home & get the fastest sample collection from a certified lab
-                  near you. Enjoy high-quality diagnostics from the comfort of
-                  your home.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
+ 
+    <div className="carousel-inner">
+
+     
+      <div className="carousel-item active position-relative text-center">
+        <img
+          src={Test1Image}
+          className="img-fluid test-carousel-img rounded"
+          alt="Test"
+        />
       </div>
+
+    </div>
+  </div>
+
+
 
       <section className="search-section-test" data-aos="fade-up">
         <div className="glass-box-test">
           <div className="search-container-test">
             <div className="search-box-test ms-3">
-              <div onClick={() => setIsSearchModalOpen(true)} style={{ cursor: "pointer", width: "100%", display: "flex", alignItems: "center" }}>
+              <div
+                onClick={() => setIsSearchModalOpen(true)}
+                style={{
+                  cursor: "pointer",
+                  width: "100%",
+                  display: "flex",
+                  alignItems: "center",
+                }}
+              >
                 <i className="bi bi-search search-icon"></i>
                 <input
                   type="text"
@@ -75,8 +78,11 @@ function LabTests() {
               </div>
             </div>
             <span className="search-buttons ">
-              <button className="lab-btn " onClick={() => setIsSearchModalOpen(true)}>
-                <Link  className="nav-link">
+              <button
+                className="lab-btn "
+                onClick={() => setIsSearchModalOpen(true)}
+              >
+                <Link className="nav-link">
                   <i className="bi bi-flask me-2"></i> Tests
                 </Link>
               </button>
@@ -128,18 +134,17 @@ function LabTests() {
 
           <div className="tests-slider" id="testsSlider">
             <div className="test-card shadow rounded-4 overflow-hidden">
-              <div className="test-card-header d-flex justify-content-between align-items-center p-3">
-                <h5>Complete Blood </h5>
-                <span className="badge bg-light text-dark px-3 py-1 rounded-pill">
-                  Test
-                </span>
-                <div className="text-end">
-                  <small className="text-decoration-line-through text-light">
-                    ₹410
-                  </small>
-                  <h5 className="text-white fw-bold mb-0">₹350</h5>
-                  <span className="discount-badge">15% Off</span>
-                </div>
+              <div className="pill bg-success rounded ">
+                <h5 className="fw-bold text-white ms-2">Complete Blood Count</h5>
+                 
+
+                <p>
+                  <span className="old-price text-white ms-2">₹600</span>
+                  <span className="new-price text-white ms-2">₹450</span>
+                  <span className="badge bg-success discount-badge text-white ms-2">
+                    25% Off
+                  </span>
+                </p>
               </div>
 
               <div className="p-3">
@@ -152,10 +157,19 @@ function LabTests() {
                 </div>
 
                 <div className="d-flex justify-content-between">
-                  <button className="btn btn-outline-success rounded-pill px-4">
-                    View Details
-                  </button>
-                  <button className="btn btn-success rounded-pill px-4">
+                  <button
+                    className="btn btn-success rounded-pill px-4 w-100"
+                    onClick={() =>
+                      addToCart({
+                        id: 1,
+                        name: "Complete Blood Count (CBC)",
+                        title: "Complete Blood Count",
+                        price: "₹350",
+                        oldPrice: "₹410",
+                        reports: "Reports within 6 hours",
+                      })
+                    }
+                  >
                     Add to Cart
                   </button>
                 </div>
@@ -163,18 +177,17 @@ function LabTests() {
             </div>
 
             <div className="test-card shadow rounded-4 overflow-hidden">
-              <div className="test-card-header d-flex justify-content-between align-items-center p-3">
-                <h5>Glycosylated</h5>
-                <span className="badge bg-light text-dark px-3 py-1 rounded-pill">
-                  Test
-                </span>
-                <div className="text-end">
-                  <small className="text-decoration-line-through text-light">
-                    ₹618
-                  </small>
-                  <h5 className="text-white fw-bold mb-0">₹490</h5>
-                  <span className="discount-badge">21% Off</span>
-                </div>
+              <div className="pill bg-success rounded ">
+                <h5 className="fw-bold text-white ms-2">Glycosylated Haemoglobin</h5>
+                 
+
+                <p>
+                  <span className="old-price text-white ms-2">₹600</span>
+                  <span className="new-price text-white ms-2">₹450</span>
+                  <span className="badge bg-success discount-badge text-white ms-2">
+                    25% Off
+                  </span>
+                </p>
               </div>
 
               <div className="p-3">
@@ -187,10 +200,19 @@ function LabTests() {
                 </div>
 
                 <div className="d-flex justify-content-between">
-                  <button className="btn btn-outline-success rounded-pill px-4">
-                    View Details
-                  </button>
-                  <button className="btn btn-success rounded-pill px-4">
+                  <button
+                    className="btn btn-success rounded-pill px-4 w-100"
+                    onClick={() =>
+                      addToCart({
+                        id: 1,
+                        name: "Glycosylated Haemoglobin",
+                        title: "Glycosylated Haemoglobin",
+                        price: "₹350",
+                        oldPrice: "₹410",
+                        reports: "Reports within 6 hours",
+                      })
+                    }
+                  >
                     Add to Cart
                   </button>
                 </div>
@@ -198,18 +220,17 @@ function LabTests() {
             </div>
 
             <div className="test-card shadow rounded-4 overflow-hidden">
-              <div className="test-card-header d-flex justify-content-between align-items-center p-3">
-                <h5>Fasting Blood </h5>
-                <span className="badge bg-light text-dark px-3 py-1 rounded-pill">
-                  Test
-                </span>
-                <div className="text-end">
-                  <small className="text-decoration-line-through text-light">
-                    ₹310
-                  </small>
-                  <h5 className="text-white fw-bold mb-0">₹250</h5>
-                  <span className="discount-badge">20% Off</span>
-                </div>
+              <div className="pill bg-success rounded ">
+                <h5 className="fw-bold text-white ms-2">Fasting Blood Sugar (FBS)</h5>
+                 
+
+                <p>
+                  <span className="old-price text-white ms-2">₹600</span>
+                  <span className="new-price text-white ms-2">₹450</span>
+                  <span className="badge bg-success discount-badge text-white ms-2">
+                    25% Off
+                  </span>
+                </p>
               </div>
 
               <div className="p-3">
@@ -222,10 +243,19 @@ function LabTests() {
                 </div>
 
                 <div className="d-flex justify-content-between">
-                  <button className="btn btn-outline-success rounded-pill px-4">
-                    View Details
-                  </button>
-                  <button className="btn btn-success rounded-pill px-4">
+                  <button
+                    className="btn btn-success rounded-pill px-4 w-100"
+                    onClick={() =>
+                      addToCart({
+                        id: 1,
+                        name: "Fasting Blood Sugar (FBS)",
+                        title: "Fasting Blood Sugar (FBS)",
+                        price: "₹350",
+                        oldPrice: "₹410",
+                        reports: "Reports within 6 hours",
+                      })
+                    }
+                  >
                     Add to Cart
                   </button>
                 </div>
@@ -233,18 +263,17 @@ function LabTests() {
             </div>
 
             <div className="test-card shadow rounded-4 overflow-hidden">
-              <div className="test-card-header d-flex justify-content-between align-items-center p-3">
-                <h5>Fasting Blood </h5>
-                <span className="badge bg-light text-dark px-3 py-1 rounded-pill">
-                  Test
-                </span>
-                <div className="text-end">
-                  <small className="text-decoration-line-through text-light">
-                    ₹310
-                  </small>
-                  <h5 className="text-white fw-bold mb-0">₹250</h5>
-                  <span className="discount-badge">20% Off</span>
-                </div>
+              <div className="pill bg-success rounded ">
+                <h5 className="fw-bold text-white ms-2">Urin Test</h5>
+                 
+
+                <p>
+                  <span className="old-price text-white ms-2">₹600</span>
+                  <span className="new-price text-white ms-2">₹450</span>
+                  <span className="badge bg-success discount-badge text-white ms-2">
+                    25% Off
+                  </span>
+                </p>
               </div>
 
               <div className="p-3">
@@ -257,10 +286,19 @@ function LabTests() {
                 </div>
 
                 <div className="d-flex justify-content-between">
-                  <button className="btn btn-outline-success rounded-pill px-4">
-                    View Details
-                  </button>
-                  <button className="btn btn-success rounded-pill px-4">
+                  <button
+                    className="btn btn-success rounded-pill px-4 w-100"
+                    onClick={() =>
+                      addToCart({
+                        id: 1,
+                        name: "Urin Test",
+                        title: "Urin Test",
+                        price: "₹350",
+                        oldPrice: "₹410",
+                        reports: "Reports within 6 hours",
+                      })
+                    }
+                  >
                     Add to Cart
                   </button>
                 </div>
@@ -268,8 +306,11 @@ function LabTests() {
             </div>
 
             <div className="view-all-card d-flex justify-content-center align-items-center">
-              <button className="btn btn-success rounded-pill px-4 py-3">
-                View All Tests
+              <button
+                className="btn btn-success rounded-pill px-4 py-3"
+                onClick={() => setIsSearchModalOpen(true)}
+              >
+                View All
               </button>
             </div>
           </div>
@@ -288,7 +329,7 @@ function LabTests() {
             collect and test your blood in freshest state.
           </p>
 
-          <button className="view-btn">View All Checkups</button>
+          <button className="view-btn">View All </button>
         </div>
 
         <div className="checkups-right">
@@ -343,18 +384,17 @@ function LabTests() {
 
           <div className="tests-slider" id="testsSlider2">
             <div className="test-card shadow rounded-4 overflow-hidden">
-              <div className="test-card-header d-flex justify-content-between align-items-center p-3">
-                <h5>Thyroid Profile</h5>
-                <span className="badge bg-light text-dark px-3 py-1 rounded-pill">
-                  Test
-                </span>
-                <div className="text-end">
-                  <small className="text-decoration-line-through text-light">
-                    ₹720
-                  </small>
-                  <h5 className="text-white fw-bold mb-0">₹599</h5>
-                  <span className="discount-badge">17% Off</span>
-                </div>
+             <div className="pill bg-success rounded ">
+                <h5 className="fw-bold text-white ms-2">T3 & TSH Test</h5>
+                 
+
+                <p>
+                  <span className="old-price text-white ms-2">₹600</span>
+                  <span className="new-price text-white ms-2">₹450</span>
+                  <span className="badge bg-success discount-badge text-white ms-2">
+                    25% Off
+                  </span>
+                </p>
               </div>
 
               <div className="p-3">
@@ -367,10 +407,19 @@ function LabTests() {
                 </div>
 
                 <div className="d-flex justify-content-between">
-                  <button className="btn btn-outline-success rounded-pill px-4">
-                    View Details
-                  </button>
-                  <button className="btn btn-success rounded-pill px-4">
+                  <button
+                    className="btn btn-success rounded-pill px-4 w-100"
+                    onClick={() =>
+                      addToCart({
+                        id: 1,
+                        name: "T3 & TSH Test",
+                        title: "T3 & TSH Test",
+                        price: "₹350",
+                        oldPrice: "₹410",
+                        reports: "Reports within 6 hours",
+                      })
+                    }
+                  >
                     Add to Cart
                   </button>
                 </div>
@@ -378,18 +427,17 @@ function LabTests() {
             </div>
 
             <div className="test-card shadow rounded-4 overflow-hidden">
-              <div className="test-card-header d-flex justify-content-between align-items-center p-3">
-                <h5>Vitamin D </h5>
-                <span className="badge bg-light text-dark px-3 py-1 rounded-pill">
-                  Test
-                </span>
-                <div className="text-end">
-                  <small className="text-decoration-line-through text-light">
-                    ₹1400
-                  </small>
-                  <h5 className="text-white fw-bold mb-0">₹999</h5>
-                  <span className="discount-badge">29% Off</span>
-                </div>
+              <div className="pill bg-success rounded ">
+                <h5 className="fw-bold text-white ms-2">Hydroxy Test</h5>
+                 
+
+                <p>
+                  <span className="old-price text-white ms-2">₹600</span>
+                  <span className="new-price text-white ms-2">₹450</span>
+                  <span className="badge bg-success discount-badge text-white ms-2">
+                    25% Off
+                  </span>
+                </p>
               </div>
 
               <div className="p-3">
@@ -402,10 +450,19 @@ function LabTests() {
                 </div>
 
                 <div className="d-flex justify-content-between">
-                  <button className="btn btn-outline-success rounded-pill px-4">
-                    View Details
-                  </button>
-                  <button className="btn btn-success rounded-pill px-4">
+                  <button
+                    className="btn btn-success rounded-pill px-4 w-100"
+                    onClick={() =>
+                      addToCart({
+                        id: 1,
+                        name: "Hydroxy Test",
+                        title: "Hydroxy Test",
+                        price: "₹350",
+                        oldPrice: "₹410",
+                        reports: "Reports within 6 hours",
+                      })
+                    }
+                  >
                     Add to Cart
                   </button>
                 </div>
@@ -413,18 +470,17 @@ function LabTests() {
             </div>
 
             <div className="test-card shadow rounded-4 overflow-hidden">
-              <div className="test-card-header d-flex justify-content-between align-items-center p-3">
-                <h5>Lipid Profile</h5>
-                <span className="badge bg-light text-dark px-3 py-1 rounded-pill">
-                  Test
-                </span>
-                <div className="text-end">
-                  <small className="text-decoration-line-through text-light">
-                    ₹900
-                  </small>
-                  <h5 className="text-white fw-bold mb-0">₹720</h5>
-                  <span className="discount-badge">20% Off</span>
-                </div>
+              <div className="pill bg-success rounded ">
+                <h5 className="fw-bold text-white ms-2">Cholesterol Test</h5>
+                 
+
+                <p>
+                  <span className="old-price text-white ms-2">₹600</span>
+                  <span className="new-price text-white ms-2">₹450</span>
+                  <span className="badge bg-success discount-badge text-white ms-2">
+                    25% Off
+                  </span>
+                </p>
               </div>
 
               <div className="p-3">
@@ -437,10 +493,19 @@ function LabTests() {
                 </div>
 
                 <div className="d-flex justify-content-between">
-                  <button className="btn btn-outline-success rounded-pill px-4">
-                    View Details
-                  </button>
-                  <button className="btn btn-success rounded-pill px-4">
+                  <button
+                    className="btn btn-success rounded-pill px-4 w-100"
+                    onClick={() =>
+                      addToCart({
+                        id: 1,
+                        name: "Cholesterol, LDL, HDL, TG",
+                        title: "Cholesterol Test",
+                        price: "₹350",
+                        oldPrice: "₹410",
+                        reports: "Reports within 6 hours",
+                      })
+                    }
+                  >
                     Add to Cart
                   </button>
                 </div>
@@ -448,18 +513,17 @@ function LabTests() {
             </div>
 
             <div className="test-card shadow rounded-4 overflow-hidden">
-              <div className="test-card-header d-flex justify-content-between align-items-center p-3">
-                <h5>C-Reactive Protein</h5>
-                <span className="badge bg-light text-dark px-3 py-1 rounded-pill">
-                  Test
-                </span>
-                <div className="text-end">
-                  <small className="text-decoration-line-through text-light">
-                    ₹600
-                  </small>
-                  <h5 className="text-white fw-bold mb-0">₹450</h5>
-                  <span className="discount-badge">25% Off</span>
-                </div>
+             <div className="pill bg-success rounded ">
+                <h5 className="fw-bold text-white ms-2">CRP Test</h5>
+                 
+
+                <p>
+                  <span className="old-price text-white ms-2">₹600</span>
+                  <span className="new-price text-white ms-2">₹450</span>
+                  <span className="badge bg-success discount-badge text-white ms-2">
+                    25% Off
+                  </span>
+                </p>
               </div>
 
               <div className="p-3">
@@ -472,10 +536,19 @@ function LabTests() {
                 </div>
 
                 <div className="d-flex justify-content-between">
-                  <button className="btn btn-outline-success rounded-pill px-4">
-                    View Details
-                  </button>
-                  <button className="btn btn-success rounded-pill px-4">
+                  <button
+                    className="btn btn-success rounded-pill px-4 w-100"
+                    onClick={() =>
+                      addToCart({
+                        id: 1,
+                        name: "Complete Blood Count (CBC)",
+                        title: "Complete Blood Count",
+                        price: "₹350",
+                        oldPrice: "₹410",
+                        reports: "Reports within 6 hours",
+                      })
+                    }
+                  >
                     Add to Cart
                   </button>
                 </div>
@@ -483,18 +556,17 @@ function LabTests() {
             </div>
 
             <div className="test-card shadow rounded-4 overflow-hidden">
-              <div className="test-card-header d-flex justify-content-between align-items-center p-3">
-                <h5>Electrolytes Panel</h5>
-                <span className="badge bg-light text-dark px-3 py-1 rounded-pill">
-                  Test
-                </span>
-                <div className="text-end">
-                  <small className="text-decoration-line-through text-light">
-                    ₹520
-                  </small>
-                  <h5 className="text-white fw-bold mb-0">₹399</h5>
-                  <span className="discount-badge">23% Off</span>
-                </div>
+              <div className="pill bg-success rounded ">
+                <h5 className="fw-bold text-white ms-2">Na, K Test</h5>
+                 
+
+                <p>
+                  <span className="old-price text-white ms-2">₹600</span>
+                  <span className="new-price text-white ms-2">₹450</span>
+                  <span className="badge bg-success discount-badge text-white ms-2">
+                    25% Off
+                  </span>
+                </p>
               </div>
 
               <div className="p-3">
@@ -507,10 +579,19 @@ function LabTests() {
                 </div>
 
                 <div className="d-flex justify-content-between">
-                  <button className="btn btn-outline-success rounded-pill px-4">
-                    View Details
-                  </button>
-                  <button className="btn btn-success rounded-pill px-4">
+                  <button
+                    className="btn btn-success rounded-pill px-4 w-100"
+                    onClick={() =>
+                      addToCart({
+                        id: 1,
+                        name: "Na, K, Cl",
+                        title: "Na, K, Cl",
+                        price: "₹350",
+                        oldPrice: "₹410",
+                        reports: "Reports within 6 hours",
+                      })
+                    }
+                  >
                     Add to Cart
                   </button>
                 </div>
@@ -518,7 +599,10 @@ function LabTests() {
             </div>
 
             <div className="view-all-card d-flex justify-content-center align-items-center">
-              <button className="btn btn-success rounded-pill px-4 py-3">
+              <button
+                className="btn btn-success rounded-pill px-4 py-3"
+                onClick={() => setIsSearchModalOpen(true)}
+              >
                 View All
               </button>
             </div>
@@ -539,19 +623,20 @@ function LabTests() {
 
           <div className="tests-slider" id="testsSlider3">
             <div className="test-card shadow rounded-4 overflow-hidden">
-              <div className="test-card-header d-flex justify-content-between align-items-center p-3">
-                <h5>Full Body</h5>
-                <span className="badge bg-light text-dark px-3 py-1 rounded-pill">
-                  Package
-                </span>
-                <div className="text-end">
-                  <small className="text-decoration-line-through text-light">
-                    ₹2599
-                  </small>
-                  <h5 className="text-white fw-bold mb-0">₹1499</h5>
-                  <span className="discount-badge">42% Off</span>
-                </div>
+              
+               <div className="pill bg-success rounded ">
+                <h5 className="fw-bold text-white ms-2">Full Body Checkup (60 Tests)</h5>
+                 
+
+                <p>
+                  <span className="old-price text-white ms-2">₹600</span>
+                  <span className="new-price text-white ms-2">₹450</span>
+                  <span className="badge bg-success discount-badge text-white ms-2">
+                    25% Off
+                  </span>
+                </p>
               </div>
+              
 
               <div className="p-3">
                 <h5 className="fw-bold mb-2">Full Body Checkup (60 Tests)</h5>
@@ -563,10 +648,19 @@ function LabTests() {
                 </div>
 
                 <div className="d-flex justify-content-between">
-                  <button className="btn btn-outline-success rounded-pill px-4">
-                    View Details
-                  </button>
-                  <button className="btn btn-success rounded-pill px-4">
+                  <button
+                    className="btn btn-success rounded-pill px-4 w-100"
+                    onClick={() =>
+                      addToCart({
+                        id: 1,
+                        name: "Full Body Checkup (60 Tests)",
+                        title: "Full Body Checkup (60 Tests)",
+                        price: "₹350",
+                        oldPrice: "₹410",
+                        reports: "Reports within 6 hours",
+                      })
+                    }
+                  >
                     Add to Cart
                   </button>
                 </div>
@@ -574,18 +668,17 @@ function LabTests() {
             </div>
 
             <div className="test-card shadow rounded-4 overflow-hidden">
-              <div className="test-card-header d-flex justify-content-between align-items-center p-3">
-                <h5>Advanced</h5>
-                <span className="badge bg-light text-dark px-3 py-1 rounded-pill">
-                  Package
-                </span>
-                <div className="text-end">
-                  <small className="text-decoration-line-through text-light">
-                    ₹4999
-                  </small>
-                  <h5 className="text-white fw-bold mb-0">₹2999</h5>
-                  <span className="discount-badge">40% Off</span>
-                </div>
+              <div className="pill bg-success rounded ">
+                <h5 className="fw-bold text-white ms-2">Advanced Health Package</h5>
+                 
+
+                <p>
+                  <span className="old-price text-white ms-2">₹600</span>
+                  <span className="new-price text-white ms-2">₹450</span>
+                  <span className="badge bg-success discount-badge text-white ms-2">
+                    25% Off
+                  </span>
+                </p>
               </div>
 
               <div className="p-3">
@@ -598,10 +691,19 @@ function LabTests() {
                 </div>
 
                 <div className="d-flex justify-content-between">
-                  <button className="btn btn-outline-success rounded-pill px-4">
-                    View Details
-                  </button>
-                  <button className="btn btn-success rounded-pill px-4">
+                  <button
+                    className="btn btn-success rounded-pill px-4 w-100"
+                    onClick={() =>
+                      addToCart({
+                        id: 1,
+                        name: "Advanced Health Package",
+                        title: "Advanced Health Package",
+                        price: "₹350",
+                        oldPrice: "₹410",
+                        reports: "Reports within 6 hours",
+                      })
+                    }
+                  >
                     Add to Cart
                   </button>
                 </div>
@@ -609,18 +711,17 @@ function LabTests() {
             </div>
 
             <div className="test-card shadow rounded-4 overflow-hidden">
-              <div className="test-card-header d-flex justify-content-between align-items-center p-3">
-                <h5>Diabetes</h5>
-                <span className="badge bg-light text-dark px-3 py-1 rounded-pill">
-                  Package
-                </span>
-                <div className="text-end">
-                  <small className="text-decoration-line-through text-light">
-                    ₹1299
-                  </small>
-                  <h5 className="text-white fw-bold mb-0">₹799</h5>
-                  <span className="discount-badge">38% Off</span>
-                </div>
+              <div className="pill bg-success rounded ">
+                <h5 className="fw-bold text-white ms-2">Diabetes Screening</h5>
+                 
+
+                <p>
+                  <span className="old-price text-white ms-2">₹600</span>
+                  <span className="new-price text-white ms-2">₹450</span>
+                  <span className="badge bg-success discount-badge text-white ms-2">
+                    25% Off
+                  </span>
+                </p>
               </div>
 
               <div className="p-3">
@@ -633,10 +734,19 @@ function LabTests() {
                 </div>
 
                 <div className="d-flex justify-content-between">
-                  <button className="btn btn-outline-success rounded-pill px-4">
-                    View Details
-                  </button>
-                  <button className="btn btn-success rounded-pill px-4">
+                  <button
+                    className="btn btn-success rounded-pill px-4 w-100"
+                    onClick={() =>
+                      addToCart({
+                        id: 1,
+                        name: "Diabetes Screening Package",
+                        title: "Diabetes Screening",
+                        price: "₹350",
+                        oldPrice: "₹410",
+                        reports: "Reports within 6 hours",
+                      })
+                    }
+                  >
                     Add to Cart
                   </button>
                 </div>
@@ -644,18 +754,17 @@ function LabTests() {
             </div>
 
             <div className="test-card shadow rounded-4 overflow-hidden">
-              <div className="test-card-header d-flex justify-content-between align-items-center p-3">
-                <h5>Heart Health</h5>
-                <span className="badge bg-light text-dark px-3 py-1 rounded-pill">
-                  Package
-                </span>
-                <div className="text-end">
-                  <small className="text-decoration-line-through text-light">
-                    ₹2199
-                  </small>
-                  <h5 className="text-white fw-bold mb-0">₹1399</h5>
-                  <span className="discount-badge">36% Off</span>
-                </div>
+              <div className="pill bg-success rounded ">
+                <h5 className="fw-bold text-white ms-2">Heart Health Test</h5>
+                 
+
+                <p>
+                  <span className="old-price text-white ms-2">₹600</span>
+                  <span className="new-price text-white ms-2">₹450</span>
+                  <span className="badge bg-success discount-badge text-white ms-2">
+                    25% Off
+                  </span>
+                </p>
               </div>
 
               <div className="p-3">
@@ -668,10 +777,19 @@ function LabTests() {
                 </div>
 
                 <div className="d-flex justify-content-between">
-                  <button className="btn btn-outline-success rounded-pill px-4">
-                    View Details
-                  </button>
-                  <button className="btn btn-success rounded-pill px-4">
+                  <button
+                    className="btn btn-success rounded-pill px-4 w-100"
+                    onClick={() =>
+                      addToCart({
+                        id: 1,
+                        name: "Heart Health",
+                        title: "Heart Health",
+                        price: "₹350",
+                        oldPrice: "₹410",
+                        reports: "Reports within 6 hours",
+                      })
+                    }
+                  >
                     Add to Cart
                   </button>
                 </div>
@@ -679,18 +797,17 @@ function LabTests() {
             </div>
 
             <div className="test-card shadow rounded-4 overflow-hidden">
-              <div className="test-card-header d-flex justify-content-between align-items-center p-3">
-                <h5>Women wel</h5>
-                <span className="badge bg-light text-dark px-3 py-1 rounded-pill">
-                  Package
-                </span>
-                <div className="text-end">
-                  <small className="text-decoration-line-through text-light">
-                    ₹1799
-                  </small>
-                  <h5 className="text-white fw-bold mb-0">₹1199</h5>
-                  <span className="discount-badge">33% Off</span>
-                </div>
+              <div className="pill bg-success rounded mt">
+                <h5 className="fw-bold text-white ms-2">Women Wellness Test</h5>
+                 
+
+                <p>
+                  <span className="old-price text-white ms-2">₹600</span>
+                  <span className="new-price text-white ms-2">₹450</span>
+                  <span className="badge bg-success discount-badge text-white ms-2">
+                    25% Off
+                  </span>
+                </p>
               </div>
 
               <div className="p-3">
@@ -703,10 +820,19 @@ function LabTests() {
                 </div>
 
                 <div className="d-flex justify-content-between">
-                  <button className="btn btn-outline-success rounded-pill px-4">
-                    View Details
-                  </button>
-                  <button className="btn btn-success rounded-pill px-4">
+                  <button
+                    className="btn btn-success rounded-pill px-4 w-100"
+                    onClick={() =>
+                      addToCart({
+                        id: 1,
+                        name: "Women Wellness Package",
+                        title: "Women Wellness Package",
+                        price: "₹350",
+                        oldPrice: "₹410",
+                        reports: "Reports within 6 hours",
+                      })
+                    }
+                  >
                     Add to Cart
                   </button>
                 </div>
@@ -714,8 +840,11 @@ function LabTests() {
             </div>
 
             <div className="view-all-card d-flex justify-content-center align-items-center">
-              <button className="btn btn-success rounded-pill px-4 py-3">
-                View All Packages
+              <button
+                className="btn btn-success rounded-pill px-4 py-3"
+                onClick={() => setIsSearchModalOpen(true)}
+              >
+                View All
               </button>
             </div>
           </div>
@@ -740,6 +869,8 @@ function LabTests() {
           digital reports and monitor your health with ease.
         </p>
       </section>
+
+      
 
       {isSearchModalOpen && (
         <SearchModal onClose={() => setIsSearchModalOpen(false)} />

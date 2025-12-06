@@ -1,8 +1,10 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 import "../styles/searchModal.css";
+import { CartContext } from "../context/CartContext";
+
 
 function SearchModal({ onClose }) {
- 
+  const { addToCart } = useContext(CartContext);
   const testList = [
     {
       name: "Complete Blood Count (CBC)",
@@ -139,7 +141,7 @@ function SearchModal({ onClose }) {
                     <span className="new-price">{test.newPrice}</span>
                   </div>
 
-                  <button className="add-btn">+ Add</button>
+                  <button className="add-btn" onClick={() => { addToCart(test); onClose(); }}>+ Add</button>
                 </div>
 
               </div>

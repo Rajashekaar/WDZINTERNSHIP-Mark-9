@@ -1,12 +1,13 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useContext } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import "../styles/home.css";
 import { FaFlask, FaClock, FaFileMedical } from "react-icons/fa";
 import { Link } from "react-router-dom";
+import { CartContext } from "../context/CartContext";
 
-import SearchModal from "../components/SearchModal"; 
+import SearchModal from "../components/SearchModal";
 
 import poster1 from "../assets/heroAi1.png";
 import poster2 from "../assets/heroAi2.png";
@@ -31,6 +32,8 @@ function Home() {
   const [currentGroup, setCurrentGroup] = useState(0);
   const [heroIndex, setHeroIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
+
+  const { addToCart } = useContext(CartContext);
 
   const posters = [poster1, poster2, poster3];
 
@@ -106,6 +109,54 @@ function Home() {
     document.getElementById("testsSlider2").scrollLeft += 350;
   };
 
+  const recommendedTests = [
+    {
+      id: 1,
+      name: "Thyroid Profile",
+      title: "Thyroid Profile",
+      price: "₹599",
+      oldPrice: "₹720",
+      discount: "17% Off",
+      reports: "Reports within 12 hours",
+    },
+    {
+      id: 2,
+      name: "Vitamin D",
+      title: "Vitamin D",
+      price: "₹999",
+      oldPrice: "₹1400",
+      discount: "29% Off",
+      reports: "Reports within 24 hours",
+    },
+    {
+      id: 3,
+      name: "Lipid Profile",
+      title: "Lipid Profile",
+      price: "₹720",
+      oldPrice: "₹900",
+      discount: "20% Off",
+      reports: "Reports within 8 hours",
+    },
+    {
+      id: 4,
+      name: "C-Reactive Protein",
+      title: "C-Reactive Protein",
+      price: "₹450",
+      oldPrice: "₹600",
+      discount: "25% Off",
+      reports: "Reports within 6 hours",
+    },
+    {
+      id: 5,
+      name: "Electrolytes Panel",
+      title: "Electrolytes Panel",
+      price: "₹399",
+      oldPrice: "₹520",
+      discount: "23% Off",
+      reports: "Reports within 6 hours",
+    },
+  ];
+
   return (
     <div className="home-page">
       <section className="poster-carousel rounded">
@@ -166,50 +217,54 @@ function Home() {
       <section className="search-section" data-aos="fade-up">
         <div className="glass-box">
           <div className="search-container">
-
             <div
               className="search-box ms-3"
               onClick={() => setIsSearchModalOpen(true)}
             >
               <i className="bi bi-search search-icon"></i>
-              <input type="text" placeholder="Search for tests..." className="search-input" readOnly />
+              <input
+                type="text"
+                placeholder="Search for tests..."
+                className="search-input"
+                readOnly
+              />
             </div>
 
-            <button className="lab-btn" onClick={() => setIsSearchModalOpen(true)}>
-              
-                <i className="bi bi-flask me-2"></i> Tests
-              
+            <button
+              className="lab-btn"
+              onClick={() => setIsSearchModalOpen(true)}
+            >
+              <i className="bi bi-flask me-2"></i> Tests
             </button>
-
           </div>
         </div>
       </section>
 
-      <section className="check-signals d-flex align-items-center justify-content-center flex-wrap py-4">
-        <div className="check-signal text-center mx-3 my-2">
-          <span className="trust-icon bg-light-orange">
-            <FaFlask />
-          </span>
-          <p className="trust-text">Certified</p>
-          <h6 className="trust-subtext">Labs</h6>
-        </div>
-
-        <div className="trust-signal text-center mx-3 my-2">
-          <span className="trust-icon bg-light-green">
-            <FaClock />
-          </span>
-          <p className="trust-text">60 mins collection</p>
-          <h6 className="trust-subtext">6 AM – 10 PM</h6>
-        </div>
-
-        <div className="trust-signal text-center mx-3 my-2">
-          <span className="trust-icon bg-light-blue">
-            <FaFileMedical />
-          </span>
-          <p className="trust-text">Reports in</p>
-          <h6 className="trust-subtext">6 hours</h6>
-        </div>
-      </section>
+      <section className="trust-signals d-flex align-items-center justify-content-center flex-wrap py-4">
+              <div className="trust-signal text-center mx-3 my-2">
+                <span className="trust-icon bg-light-orange">
+                  <FaFlask />
+                </span>
+                <p className="trust-text">Certified</p>
+                <h6 className="trust-subtext">Labs</h6>
+              </div>
+      
+              <div className="trust-signal text-center mx-3 my-2">
+                <span className="trust-icon bg-light-green">
+                  <FaClock />
+                </span>
+                <p className="trust-text">60 mins collection</p>
+                <h6 className="trust-subtext">6 AM – 10 PM</h6>
+              </div>
+      
+              <div className="trust-signal text-center mx-3 my-2">
+                <span className="trust-icon bg-light-blue">
+                  <FaFileMedical />
+                </span>
+                <p className="trust-text">Reports in</p>
+                <h6 className="trust-subtext">6 hours</h6>
+              </div>
+            </section>
 
       <section className="popular-tests-section py-5 bg-light h-100">
         <div className="container-tests-section">
@@ -224,18 +279,17 @@ function Home() {
 
           <div className="tests-slider" id="testsSlider2">
             <div className="test-card shadow rounded-4 overflow-hidden">
-              <div className="test-card-header d-flex justify-content-between align-items-center p-3">
-                <h5>Thyroid Profile</h5>
-                <span className="badge bg-light text-dark px-3 py-1 rounded-pill">
-                  Test
-                </span>
-                <div className="text-end">
-                  <small className="text-decoration-line-through text-light">
-                    ₹720
-                  </small>
-                  <h5 className="text-white fw-bold mb-0">₹599</h5>
-                  <span className="discount-badge">17% Off</span>
-                </div>
+              <div className="pill bg-success rounded ">
+                <h5 className="fw-bold text-white ms-2">Thyroid Test</h5>
+                
+
+                <p>
+                  <span className="old-price text-white ms-2">₹600</span>
+                  <span className="new-price text-white ms-2">₹450</span>
+                  <span className="badge bg-success discount-badge text-white ms-2">
+                    25% Off
+                  </span>
+                </p>
               </div>
 
               <div className="p-3">
@@ -248,10 +302,10 @@ function Home() {
                 </div>
 
                 <div className="d-flex justify-content-between">
-                  <button className="btn btn-outline-success rounded-pill px-4">
-                    View Details
-                  </button>
-                  <button className="btn btn-success rounded-pill px-4">
+                  <button
+                    className="btn btn-success rounded-pill px-4 w-100"
+                    onClick={() => addToCart(recommendedTests[0])}
+                  >
                     Add to Cart
                   </button>
                 </div>
@@ -259,18 +313,17 @@ function Home() {
             </div>
 
             <div className="test-card shadow rounded-4 overflow-hidden">
-              <div className="test-card-header d-flex justify-content-between align-items-center p-3">
-                <h5>Vitamin D </h5>
-                <span className="badge bg-light text-dark px-3 py-1 rounded-pill">
-                  Test
-                </span>
-                <div className="text-end">
-                  <small className="text-decoration-line-through text-light">
-                    ₹1400
-                  </small>
-                  <h5 className="text-white fw-bold mb-0">₹999</h5>
-                  <span className="discount-badge">29% Off</span>
-                </div>
+              <div className="pill bg-success rounded ">
+                <h5 className="fw-bold text-white ms-2">Vitamin D Test</h5>
+                
+
+                <p>
+                  <span className="old-price text-white ms-2">₹600</span>
+                  <span className="new-price text-white ms-2">₹450</span>
+                  <span className="badge bg-success discount-badge text-white ms-2">
+                    25% Off
+                  </span>
+                </p>
               </div>
 
               <div className="p-3">
@@ -283,10 +336,10 @@ function Home() {
                 </div>
 
                 <div className="d-flex justify-content-between">
-                  <button className="btn btn-outline-success rounded-pill px-4">
-                    View Details
-                  </button>
-                  <button className="btn btn-success rounded-pill px-4">
+                  <button
+                    className="btn btn-success rounded-pill px-4 w-100"
+                    onClick={() => addToCart(recommendedTests[1])}
+                  >
                     Add to Cart
                   </button>
                 </div>
@@ -294,18 +347,16 @@ function Home() {
             </div>
 
             <div className="test-card shadow rounded-4 overflow-hidden">
-              <div className="test-card-header d-flex justify-content-between align-items-center p-3">
-                <h5>Lipid Profile</h5>
-                <span className="badge bg-light text-dark px-3 py-1 rounded-pill">
-                  Test
-                </span>
-                <div className="text-end">
-                  <small className="text-decoration-line-through text-light">
-                    ₹900
-                  </small>
-                  <h5 className="text-white fw-bold mb-0">₹720</h5>
-                  <span className="discount-badge">20% Off</span>
-                </div>
+              <div className="pill bg-success rounded ">
+                <h5 className="fw-bold text-white ms-2">Lipid Profile</h5>
+                
+                <p>
+                  <span className="old-price text-white ms-2">₹600</span>
+                  <span className="new-price text-white ms-2">₹450</span>
+                  <span className="badge bg-success discount-badge text-white ms-2">
+                    25% Off
+                  </span>
+                </p>
               </div>
 
               <div className="p-3">
@@ -318,10 +369,10 @@ function Home() {
                 </div>
 
                 <div className="d-flex justify-content-between">
-                  <button className="btn btn-outline-success rounded-pill px-4">
-                    View Details
-                  </button>
-                  <button className="btn btn-success rounded-pill px-4">
+                  <button
+                    className="btn btn-success rounded-pill px-4 w-100"
+                    onClick={() => addToCart(recommendedTests[2])}
+                  >
                     Add to Cart
                   </button>
                 </div>
@@ -329,22 +380,21 @@ function Home() {
             </div>
 
             <div className="test-card shadow rounded-4 overflow-hidden">
-              <div className="test-card-header d-flex justify-content-between align-items-center p-3">
-                <h5>C-Reactive Protein</h5>
-                <span className="badge bg-light text-dark px-3 py-1 rounded-pill">
-                  Test
-                </span>
-                <div className="text-end">
-                  <small className="text-decoration-line-through text-light">
-                    ₹600
-                  </small>
-                  <h5 className="text-white fw-bold mb-0">₹450</h5>
-                  <span className="discount-badge">25% Off</span>
-                </div>
+              <div className="pill bg-success rounded ">
+                <h5 className="fw-bold text-white ms-2">C reactive Protien</h5>
+                
+
+                <p>
+                  <span className="old-price text-white ms-2">₹600</span>
+                  <span className="new-price text-white ms-2">₹450</span>
+                  <span className="badge bg-success discount-badge text-white ms-2">
+                    25% Off
+                  </span>
+                </p>
               </div>
 
               <div className="p-3">
-                <h5 className="fw-bold mb-2">CRP (Inflammation marker)</h5>
+                <h5 className="fw-bold mb-2">C reactive Protien</h5>
                 <div className="d-flex align-items-center mb-3">
                   <i className="bi bi-shield-check me-2 text-success"></i>
                   <span>
@@ -353,53 +403,23 @@ function Home() {
                 </div>
 
                 <div className="d-flex justify-content-between">
-                  <button className="btn btn-outline-success rounded-pill px-4">
-                    View Details
-                  </button>
-                  <button className="btn btn-success rounded-pill px-4">
+                  <button
+                    className="btn btn-success rounded-pill px-4 w-100"
+                    onClick={() => addToCart(recommendedTests[3])}
+                  >
                     Add to Cart
                   </button>
                 </div>
               </div>
             </div>
 
-            <div className="test-card shadow rounded-4 overflow-hidden">
-              <div className="test-card-header d-flex justify-content-between align-items-center p-3">
-                <h5>Electrolytes Panel</h5>
-                <span className="badge bg-light text-dark px-3 py-1 rounded-pill">
-                  Test
-                </span>
-                <div className="text-end">
-                  <small className="text-decoration-line-through text-light">
-                    ₹520
-                  </small>
-                  <h5 className="text-white fw-bold mb-0">₹399</h5>
-                  <span className="discount-badge">23% Off</span>
-                </div>
-              </div>
-
-              <div className="p-3">
-                <h5 className="fw-bold mb-2">Na, K, Cl</h5>
-                <div className="d-flex align-items-center mb-3">
-                  <i className="bi bi-droplet me-2 text-success"></i>
-                  <span>
-                    Reports within <strong>6 hours</strong>
-                  </span>
-                </div>
-
-                <div className="d-flex justify-content-between">
-                  <button className="btn btn-outline-success rounded-pill px-4">
-                    View Details
-                  </button>
-                  <button className="btn btn-success rounded-pill px-4">
-                    Add to Cart
-                  </button>
-                </div>
-              </div>
-            </div>
+            
 
             <div className="view-all-card d-flex justify-content-center align-items-center">
-              <button className="btn btn-success rounded-pill px-4 py-3">
+              <button
+                className="btn btn-success rounded-pill px-4 py-3"
+                onClick={() => setIsSearchModalOpen(true)}
+              >
                 View All
               </button>
             </div>
@@ -419,7 +439,12 @@ function Home() {
             collect and test your blood in freshest state.
           </p>
 
-          <button className="view-btn" onClick={() => setIsSearchModalOpen(true)}>View All Tests</button>
+          <button
+            className="view-btn"
+            onClick={() => setIsSearchModalOpen(true)}
+          >
+            View All Tests
+          </button>
         </div>
 
         <div className="checkups-right">
@@ -476,29 +501,13 @@ function Home() {
 
           <div className="hero-slide">
             <div className="hero-card">
-              <div className="hero-card-top">
-                <span className="badge">Checkup</span>
-                <div className="price">
-                  <span className="old">{heroData[heroIndex].oldPrice}</span>
-                  <span className="new">{heroData[heroIndex].price}</span>
-                  <div className="discount">{heroData[heroIndex].discount}</div>
-                </div>
-              </div>
+              
 
-              <h5>{heroData[heroIndex].title}</h5>
-              <p>
-                <i className="bi bi-clipboard2-pulse me-2"></i>
-                {heroData[heroIndex].parameters}
-              </p>
-              <p>
-                <i className="bi bi-clock me-2"></i>
-                {heroData[heroIndex].reports}
-              </p>
-
-              <div className="hero-buttons">
-                <button className="btn-outline">View Details</button>
-                <button className="btn-add">Add to Cart</button>
+            <div className="hero-buttons d-flex justify-content-center align-item-center ">
+                <button className="btn-outline">View All Tests </button>
+               
               </div>
+              
             </div>
 
             <div className="hero-content">
